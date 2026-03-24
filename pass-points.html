@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TrueFans PASS Points — Loyalty Programme</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Literata:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0d0d0d;
+    --white: #f8f6f2;
+    --mid: #1e1e1e;
+    --muted: #888480;
+    --border: rgba(248,246,242,0.1);
+    --gold: #c9983a;
+    --gold-dim: rgba(201,152,58,0.12);
+    --teal: #2d7a6e;
+    --teal-dim: rgba(45,122,110,0.1);
+  }
+
+  html, body {
+    font-family: 'Syne', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 56px 48px 48px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .brand-connect { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+  .brand-pass { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+
+  .audience-tag { display: flex; gap: 8px; }
+  .tag { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; padding: 6px 14px; border-radius: 100px; border: 1px solid var(--border); color: var(--muted); }
+  .tag.cto { border-color: rgba(45,122,110,0.4); color: var(--teal); }
+  .tag.cmo { border-color: rgba(201,152,58,0.4); color: var(--gold); }
+
+  .hero-headline { font-size: clamp(40px, 7vw, 72px); font-weight: 800; line-height: 0.95; letter-spacing: -0.03em; margin-bottom: 24px; }
+  .hero-headline .accent { color: var(--gold); }
+
+  .hero-sub { font-family: 'Literata', serif; font-size: 18px; font-weight: 300; font-style: italic; color: rgba(248,246,242,0.6); max-width: 560px; line-height: 1.6; margin-bottom: 40px; }
+
+  .hero-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .stat-cell { background: #1e1e1e; padding: 20px; }
+  .stat-label { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 8px; }
+  .stat-value { font-size: 28px; font-weight: 800; color: var(--white); line-height: 1; }
+  .stat-value.gold { color: var(--gold); }
+  .stat-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+  /* NAV */
+  .nav { display: flex; border-bottom: 1px solid var(--border); padding: 0 48px; overflow-x: auto; background: var(--black); position: sticky; top: 0; z-index: 100; }
+  .nav-tab { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 600; color: var(--muted); padding: 16px 20px 14px; cursor: pointer; border-bottom: 2px solid transparent; transition: color 0.2s, border-color 0.2s; white-space: nowrap; flex-shrink: 0; }
+  .nav-tab:hover { color: var(--white); }
+  .nav-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+  /* SECTIONS */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* SHARED */
+  .section-header { padding: 48px 48px 0; }
+  .section-title { font-size: clamp(24px, 4vw, 40px); font-weight: 800; color: var(--white); margin-bottom: 12px; }
+  .section-sub { font-family: 'Literata', serif; font-size: 15px; font-style: italic; color: rgba(248,246,242,0.5); max-width: 600px; line-height: 1.6; }
+
+  .cell-eyebrow { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600; margin-bottom: 16px; }
+  .cell-eyebrow.gold { color: var(--gold); }
+  .cell-eyebrow.teal { color: var(--teal); }
+  .cell-eyebrow.muted { color: var(--muted); }
+
+  .cell-title { font-size: 20px; font-weight: 700; color: var(--white); margin-bottom: 12px; line-height: 1.25; }
+  .cell-body { font-family: 'Literata', serif; font-size: 14px; font-weight: 300; color: rgba(248,246,242,0.65); line-height: 1.8; }
+  .cell-body strong { color: var(--white); font-weight: 400; }
+
+  /* WHAT */
+  .what-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); margin: 40px 48px; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .what-cell { background: var(--mid); padding: 32px; }
+  .what-cell.full { grid-column: 1 / -1; }
+
+  .architecture-row { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: 0; margin-top: 24px; }
+  .arch-block { background: var(--black); border: 1px solid var(--border); border-radius: 10px; padding: 18px; text-align: center; }
+  .arch-label { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+  .arch-name { font-size: 16px; font-weight: 800; color: var(--white); }
+  .arch-name.gold { color: var(--gold); }
+  .arch-desc { font-size: 11px; color: var(--muted); margin-top: 4px; font-family: 'Literata', serif; font-style: italic; }
+  .arch-arrow { font-size: 20px; color: var(--muted); padding: 0 16px; }
+
+  /* COMMUNITIES */
+  .communities { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); margin: 40px 48px; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .community-card { background: var(--mid); padding: 32px; }
+  .community-icon { font-size: 28px; margin-bottom: 16px; display: block; }
+  .community-role { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
+  .community-name { font-size: 22px; font-weight: 800; color: var(--white); margin-bottom: 16px; }
+  .community-statement { font-family: 'Literata', serif; font-size: 14px; font-style: italic; color: rgba(248,246,242,0.65); line-height: 1.7; margin-bottom: 20px; }
+  .community-mechanic { background: var(--black); border-radius: 8px; padding: 14px; font-size: 12px; color: var(--muted); font-family: 'Literata', serif; line-height: 1.5; }
+  .community-mechanic strong { color: var(--gold); font-family: 'Syne', sans-serif; font-weight: 700; }
+
+  /* FLOW */
+  .flow-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); margin: 32px 48px; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .flow-step { background: var(--mid); padding: 28px 24px; }
+  .step-num { font-size: 48px; font-weight: 800; color: rgba(248,246,242,0.05); line-height: 1; margin-bottom: 12px; }
+  .step-title { font-size: 14px; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+  .step-body { font-family: 'Literata', serif; font-size: 13px; color: rgba(248,246,242,0.55); line-height: 1.6; font-weight: 300; }
+  .step-body strong { color: var(--gold); font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700; }
+
+  /* STORY STRIP */
+  .story-strip { margin: 0 48px 48px; border: 1px solid rgba(201,152,58,0.25); border-radius: 12px; padding: 28px 32px; display: flex; gap: 24px; align-items: flex-start; background: var(--gold-dim); }
+  .story-glyph { font-family: 'Literata', serif; font-size: 56px; color: var(--gold); line-height: 0.85; flex-shrink: 0; font-style: italic; }
+  .story-title { font-size: 11px; font-weight: 700; color: var(--gold); margin-bottom: 8px; letter-spacing: 0.05em; text-transform: uppercase; }
+  .story-text { font-family: 'Literata', serif; font-size: 16px; font-style: italic; color: rgba(248,246,242,0.85); line-height: 1.6; }
+
+  /* TIERS */
+  .tier-list { margin: 32px 48px; display: flex; flex-direction: column; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .tier-row { background: var(--mid); display: grid; grid-template-columns: 190px 1fr 210px; transition: background 0.15s; }
+  .tier-row:hover { background: #272727; }
+  .tier-left { padding: 24px 20px; border-right: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+  .tier-badge { display: inline-block; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 700; padding: 5px 12px; border-radius: 100px; align-self: flex-start; }
+  .t-signal .tier-badge { background: rgba(136,132,128,0.15); color: var(--muted); border: 1px solid rgba(136,132,128,0.2); }
+  .t-frequency .tier-badge { background: rgba(45,122,110,0.12); color: var(--teal); border: 1px solid rgba(45,122,110,0.25); }
+  .t-resonance .tier-badge { background: rgba(45,122,110,0.2); color: #3d9e8e; border: 1px solid rgba(45,122,110,0.35); }
+  .t-amplitude .tier-badge { background: rgba(201,152,58,0.15); color: var(--gold); border: 1px solid rgba(201,152,58,0.3); }
+  .t-founder .tier-badge { background: var(--gold); color: var(--black); border: 1px solid var(--gold); }
+  .tier-qualifier { font-size: 11px; color: rgba(248,246,242,0.3); font-family: 'Literata', serif; font-style: italic; }
+  .tier-mid { padding: 24px; }
+  .tier-title { font-size: 14px; font-weight: 700; color: var(--white); margin-bottom: 6px; }
+  .tier-desc { font-family: 'Literata', serif; font-size: 13px; color: rgba(248,246,242,0.55); line-height: 1.6; font-weight: 300; }
+  .tier-right { padding: 24px 20px; border-left: 1px solid var(--border); }
+  .perk { font-size: 11px; color: rgba(248,246,242,0.45); padding: 3px 0 3px 14px; position: relative; font-family: 'Literata', serif; }
+  .perk::before { content: '—'; position: absolute; left: 0; color: var(--gold); }
+  .perk.highlight { color: var(--gold); }
+
+  /* REDEMPTION */
+  .redeem-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); margin: 32px 48px; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .redeem-card { background: var(--mid); padding: 24px; transition: background 0.15s; }
+  .redeem-card:hover { background: #272727; }
+  .redeem-eyebrow { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 600; color: var(--teal); margin-bottom: 10px; }
+  .redeem-eyebrow.priority { color: var(--gold); }
+  .redeem-eyebrow.mission { color: #9b6baf; }
+  .redeem-title { font-size: 15px; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+  .redeem-body { font-family: 'Literata', serif; font-size: 13px; color: rgba(248,246,242,0.55); line-height: 1.6; font-weight: 300; }
+  .redeem-note { margin-top: 10px; font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: 0.05em; }
+
+  /* FOR TEAM */
+  .for-team { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); margin: 40px 48px; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .team-card { background: var(--mid); padding: 36px; }
+  .team-card.teal-tint { background: rgba(45,122,110,0.07); }
+  .team-card.gold-tint { background: rgba(201,152,58,0.05); }
+  .team-for { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 700; margin-bottom: 20px; padding: 6px 14px; border-radius: 100px; display: inline-block; }
+  .team-for.cto { background: rgba(45,122,110,0.2); color: var(--teal); }
+  .team-for.cmo { background: rgba(201,152,58,0.15); color: var(--gold); }
+  .team-title { font-size: 20px; font-weight: 800; color: var(--white); margin-bottom: 24px; line-height: 1.2; }
+  .team-point { display: flex; gap: 12px; margin-bottom: 18px; align-items: flex-start; }
+  .team-point-num { font-size: 11px; font-weight: 700; color: var(--muted); flex-shrink: 0; margin-top: 2px; letter-spacing: 0.1em; }
+  .team-point-text { font-family: 'Literata', serif; font-size: 14px; color: rgba(248,246,242,0.7); line-height: 1.6; font-weight: 300; }
+  .team-point-text strong { color: var(--white); font-family: 'Syne', sans-serif; font-weight: 600; font-size: 13px; }
+
+  /* SIGN OFF */
+  .sign-off { padding: 32px 48px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+  .sign-off-text { font-family: 'Literata', serif; font-style: italic; font-size: 14px; color: var(--muted); }
+  .sign-off-logo { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 700; color: var(--gold); }
+
+  @media (max-width: 720px) {
+    .hero, .nav, .section-header { padding-left: 24px; padding-right: 24px; }
+    .hero-stats { grid-template-columns: repeat(2, 1fr); }
+    .what-grid { grid-template-columns: 1fr; margin: 24px; }
+    .what-cell.full { grid-column: 1; }
+    .architecture-row { grid-template-columns: 1fr; text-align: center; }
+    .arch-arrow { padding: 8px 0; }
+    .communities { grid-template-columns: 1fr; margin: 24px; }
+    .flow-steps { grid-template-columns: 1fr 1fr; margin: 24px; }
+    .tier-list { margin: 24px; }
+    .tier-row { grid-template-columns: 1fr; }
+    .tier-right { border-left: none; border-top: 1px solid var(--border); }
+    .redeem-grid { grid-template-columns: 1fr 1fr; margin: 24px; }
+    .for-team { grid-template-columns: 1fr; margin: 24px; }
+    .story-strip { margin: 0 24px 40px; }
+    .sign-off { padding: 24px; }
+  }
+
+  @media (max-width: 480px) {
+    .flow-steps, .redeem-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-top">
+    <div>
+      <div class="brand-connect">TrueFans CONNECT™ — the moment</div>
+      <div class="brand-pass">TrueFans PASS — the memory</div>
+    </div>
+    <div class="audience-tag">
+      <div class="tag cto">For Alden</div>
+      <div class="tag cmo">For Matthew</div>
+    </div>
+  </div>
+  <h1 class="hero-headline">PASS<br><span class="accent">Points.</span><br>Simply Currency.</h1>
+  <p class="hero-sub">One currency. Three communities. Fan, artist, and venue — all heard, all supported, all writing the same story together.</p>
+  <div class="hero-stats">
+    <div class="stat-cell">
+      <div class="stat-label">Earn rate</div>
+      <div class="stat-value gold">10×</div>
+      <div class="stat-sub">per dollar donated live</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-label">Point value</div>
+      <div class="stat-value">1¢</div>
+      <div class="stat-sub">each PASS Point</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-label">Revenue split</div>
+      <div class="stat-value">92/8</div>
+      <div class="stat-sub">artist always first</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-label">Communities served</div>
+      <div class="stat-value gold">3</div>
+      <div class="stat-sub">fan · artist · venue</div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav">
+  <div class="nav-tab active" onclick="show('what', this)">What is this</div>
+  <div class="nav-tab" onclick="show('communities', this)">Three communities</div>
+  <div class="nav-tab" onclick="show('mechanics', this)">How it works</div>
+  <div class="nav-tab" onclick="show('tiers', this)">Artist tiers</div>
+  <div class="nav-tab" onclick="show('redeem', this)">Redemption</div>
+  <div class="nav-tab" onclick="show('team', this)">For the team</div>
+</div>
+
+<!-- WHAT IS THIS -->
+<div id="s-what" class="section active">
+  <div class="what-grid">
+    <div class="what-cell full">
+      <div class="cell-eyebrow muted">The architecture</div>
+      <div class="architecture-row">
+        <div class="arch-block">
+          <div class="arch-label">Product one</div>
+          <div class="arch-name">CONNECT™</div>
+          <div class="arch-desc">The live moment</div>
+        </div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-block" style="border-color:rgba(201,152,58,0.3)">
+          <div class="arch-label">Currency</div>
+          <div class="arch-name gold">PASS Points</div>
+          <div class="arch-desc">Earned at every show</div>
+        </div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-block">
+          <div class="arch-label">Product two</div>
+          <div class="arch-name">PASS</div>
+          <div class="arch-desc">The memory</div>
+        </div>
+      </div>
+    </div>
+    <div class="what-cell">
+      <div class="cell-eyebrow gold">What PASS Points are</div>
+      <div class="cell-title">Simply currency. Nothing more, nothing less.</div>
+      <div class="cell-body">PASS Points are not a metaphor. Not a concept to explain. They are <strong>universally understood currency</strong> — earned at the moment of live performance, held in the TrueFans PASS, spent to go deeper into the music community that issued them.<br><br>A fan donates $10 at a show. They receive 100 PASS Points — a 10% acknowledgement of their generosity. Those Points live in their PASS. They spend them when and how they choose. The story continues either way.</div>
+    </div>
+    <div class="what-cell">
+      <div class="cell-eyebrow teal">What makes this different</div>
+      <div class="cell-title">Spending is not losing. It is continuing.</div>
+      <div class="cell-body">Every other loyalty programme is built on depletion. You accumulate, you spend, your balance drops. The implicit message is: you gave something up.<br><br>PASS Points carry a different message. <strong>Earning Points is writing the story. Spending Points is writing the next chapter.</strong> The PASS holds both acts equally. Nothing is torn out. The story gets longer, not shorter.</div>
+    </div>
+    <div class="what-cell full" style="background:rgba(201,152,58,0.04);border-top:1px solid var(--border)">
+      <div class="cell-eyebrow gold">The founding philosophy</div>
+      <div class="cell-title" style="max-width:640px">This is reparation through technology. For forty years the music industry extracted value from artists, fans and venues. PASS Points redistribute it.</div>
+      <div class="cell-body" style="max-width:640px">The 92/8 revenue split means artists keep what they earn. The PASS Points system means fans are acknowledged for their generosity. The three-community structure means venues are recognised as the infrastructure that makes all of it possible. <strong>Nobody is just the customer here.</strong> Everyone is heard. Everyone is supported. Everyone is part of the same story.</div>
+    </div>
+  </div>
+  <div class="sign-off">
+    <div class="sign-off-text">Until We Speak Again...</div>
+    <div class="sign-off-logo">TrueFans CONNECT™ · Lightwork Digital</div>
+  </div>
+</div>
+
+<!-- THREE COMMUNITIES -->
+<div id="s-communities" class="section">
+  <div class="section-header">
+    <div class="section-title">One currency. Three communities.</div>
+    <div class="section-sub">PASS Points belong equally to the fan in the room, the artist on the stage, and the venue that made the night possible. No one community is served at the expense of another.</div>
+  </div>
+  <div class="communities">
+    <div class="community-card">
+      <span class="community-icon">🎧</span>
+      <div class="community-role">Community one</div>
+      <div class="community-name">The Fan</div>
+      <div class="community-statement">"For the first time in my life as a music fan, the platform noticed I was there. Not as a customer. As someone who showed up because the music mattered."</div>
+      <div class="community-mechanic">Earns <strong>PASS Points</strong> with every live donation. Points accumulate in their PASS — a permanent record of their music life. Spend to get closer: exclusive content, soundcheck access, tip amplification, artist merch.</div>
+    </div>
+    <div class="community-card">
+      <span class="community-icon">🎸</span>
+      <div class="community-role">Community two</div>
+      <div class="community-name">The Artist</div>
+      <div class="community-statement">"The fans who earn more PASS Points at my shows are the fans who come back. The programme doesn't just reward them — it shows me who my real community is."</div>
+      <div class="community-mechanic">Artist tier status unlocks <strong>higher PASS Point earn rates</strong> for fans — creating a pull mechanic. The more an artist shows up and builds community, the more valuable their shows become in PASS Point terms.</div>
+    </div>
+    <div class="community-card">
+      <span class="community-icon">🏛</span>
+      <div class="community-role">Community three</div>
+      <div class="community-name">The Venue</div>
+      <div class="community-statement">"We're not just a room for hire. We're where the chapters happen. The PASS recognises that the story couldn't exist without somewhere for it to be written."</div>
+      <div class="community-mechanic">Venues hosting TrueFans shows generate <strong>PASS Point activity</strong> — creating a measurable record of their role in the community. Venue loyalty is tracked, recognised, and rewarded within the PASS architecture.</div>
+    </div>
+  </div>
+  <div class="sign-off">
+    <div class="sign-off-text">Until We Speak Again...</div>
+    <div class="sign-off-logo">TrueFans CONNECT™ · Lightwork Digital</div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div id="s-mechanics" class="section">
+  <div class="section-header">
+    <div class="section-title">How PASS Points work</div>
+    <div class="section-sub">Four steps. No friction. No complexity. Currency that everyone already understands.</div>
+  </div>
+  <div class="flow-steps">
+    <div class="flow-step">
+      <div class="step-num">01</div>
+      <div class="step-title">Fan donates live</div>
+      <div class="step-body">At the moment of performance through TrueFans CONNECT™. The artist receives <strong>92%</strong> instantly. The transaction is complete. What happens next is the platform saying thank you.</div>
+    </div>
+    <div class="flow-step">
+      <div class="step-num">02</div>
+      <div class="step-title">Points land in the PASS</div>
+      <div class="step-body"><strong>10 PASS Points per dollar donated.</strong> They appear immediately in the fan's TrueFans PASS — alongside the show, the artist, the venue, the date. A chapter added to their story.</div>
+    </div>
+    <div class="flow-step">
+      <div class="step-num">03</div>
+      <div class="step-title">Points accumulate across all shows</div>
+      <div class="step-body">Every artist the fan supports. Every venue they visit. Every show they attend. The PASS builds a complete picture of a music life — and the <strong>Points balance reflects its depth.</strong></div>
+    </div>
+    <div class="flow-step">
+      <div class="step-num">04</div>
+      <div class="step-title">Fan spends — story continues</div>
+      <div class="step-body">Points spent are not Points lost. They are <strong>the next chapter being written.</strong> The PASS records both the earning and the spending as equal parts of the same ongoing story.</div>
+    </div>
+  </div>
+  <div class="story-strip">
+    <div class="story-glyph">"</div>
+    <div>
+      <div class="story-title">The critical design principle</div>
+      <div class="story-text">Earning PASS Points is writing the story. Spending PASS Points is writing the next chapter. The PASS holds both acts equally. Nothing depletes. Nothing is torn out. The story only ever gets longer.</div>
+    </div>
+  </div>
+  <div class="sign-off">
+    <div class="sign-off-text">Until We Speak Again...</div>
+    <div class="sign-off-logo">TrueFans CONNECT™ · Lightwork Digital</div>
+  </div>
+</div>
+
+<!-- TIERS -->
+<div id="s-tiers" class="section">
+  <div class="section-header">
+    <div class="section-title">Artist tiers</div>
+    <div class="section-sub">Tiers reward trajectory, not position. Not how big you are — how much you're growing, engaging, showing up. Measured over rolling 90-day windows, not cumulative totals.</div>
+  </div>
+  <div class="tier-list">
+    <div class="tier-row t-signal">
+      <div class="tier-left">
+        <span class="tier-badge">Signal</span>
+        <span class="tier-qualifier">Automatic on joining</span>
+      </div>
+      <div class="tier-mid">
+        <div class="tier-title">Every artist who joins receives this immediately</div>
+        <div class="tier-desc">No conditions, no waiting. The moment an artist creates a profile they've declared trust in the platform. Signal tier acknowledges that immediately — live profile, first-show tools, basic PASS Point earning for fans.</div>
+      </div>
+      <div class="tier-right">
+        <div class="perk">Live performance profile</div>
+        <div class="perk">First-show tools</div>
+        <div class="perk">Basic fan Point earning</div>
+      </div>
+    </div>
+    <div class="tier-row t-frequency">
+      <div class="tier-left">
+        <span class="tier-badge">Frequency</span>
+        <span class="tier-qualifier">3+ shows / 90 days</span>
+      </div>
+      <div class="tier-mid">
+        <div class="tier-title">Earned through showing up, not through scale</div>
+        <div class="tier-desc">Three or more shows in a rolling 90-day window with measurable fan return rate. An artist who plays three shows and brings back 40% of their audience has demonstrated something genuinely valuable — community, not just transactions.</div>
+      </div>
+      <div class="tier-right">
+        <div class="perk">Enhanced Point multiplier for fans</div>
+        <div class="perk">Priority in discovery</div>
+        <div class="perk">Audience analytics</div>
+      </div>
+    </div>
+    <div class="tier-row t-resonance">
+      <div class="tier-left">
+        <span class="tier-badge">Resonance</span>
+        <span class="tier-qualifier">30% repeat fan rate</span>
+      </div>
+      <div class="tier-mid">
+        <div class="tier-title">The community signal becomes unmistakable</div>
+        <div class="tier-desc">30% of fans who attended show one also attended show three or later. Not a vanity metric — proof that something real is happening between the artist and their audience. The relationship is deepening.</div>
+      </div>
+      <div class="tier-right">
+        <div class="perk">Double-earn show mechanic</div>
+        <div class="perk">DIALOG integration</div>
+        <div class="perk">Exclusive content gating</div>
+      </div>
+    </div>
+    <div class="tier-row t-amplitude">
+      <div class="tier-left">
+        <span class="tier-badge">Amplitude</span>
+        <span class="tier-qualifier">Sustained growth, all metrics</span>
+      </div>
+      <div class="tier-mid">
+        <div class="tier-title">Platform exemplar — momentum over fame</div>
+        <div class="tier-desc">Sustained growth across show frequency, fan retention, and donation trajectory simultaneously. Not necessarily famous — 200 dedicated fans who would follow them anywhere qualifies. What they have is momentum.</div>
+      </div>
+      <div class="tier-right">
+        <div class="perk">Co-marketing partnership</div>
+        <div class="perk">TrueFans AMP editorial</div>
+        <div class="perk">Label tools suite</div>
+        <div class="perk">Maximum fan earn rate</div>
+      </div>
+    </div>
+    <div class="tier-row t-founder">
+      <div class="tier-left">
+        <span class="tier-badge">Founder</span>
+        <span class="tier-qualifier">First 18 months · permanent</span>
+      </div>
+      <div class="tier-mid">
+        <div class="tier-title">Earned through belief — irrevocable, forever</div>
+        <div class="tier-desc">Artists present in TrueFans' first 18 months. Cannot be taken away. Cannot be earned later by a more successful artist who joins after the fact. The risk they took in believing earliest is remembered permanently.</div>
+      </div>
+      <div class="tier-right">
+        <div class="perk">All Amplitude perks</div>
+        <div class="perk">Permanent Founder status</div>
+        <div class="perk highlight">Cap table conversation</div>
+      </div>
+    </div>
+  </div>
+  <div class="sign-off">
+    <div class="sign-off-text">Until We Speak Again...</div>
+    <div class="sign-off-logo">TrueFans CONNECT™ · Lightwork Digital</div>
+  </div>
+</div>
+
+<!-- REDEMPTION -->
+<div id="s-redeem" class="section">
+  <div class="section-header">
+    <div class="section-title">What fans spend PASS Points on</div>
+    <div class="section-sub">Every redemption option passes one test: does this bring the fan closer to the artist, or does it route value away from the relationship? No airline miles. No Amazon credits. No cashback. The Point was born in a live room. It spends in one.</div>
+  </div>
+  <div class="redeem-grid">
+    <div class="redeem-card">
+      <div class="redeem-eyebrow priority">Highest artist value</div>
+      <div class="redeem-title">Tip amplification</div>
+      <div class="redeem-body">Spend 500 Points and your next $10 donation becomes $12. The currency never leaves the relationship it was born in. The artist receives more. The fan's generosity is amplified.</div>
+      <div class="redeem-note">Points stay inside the music ecosystem</div>
+    </div>
+    <div class="redeem-card">
+      <div class="redeem-eyebrow">Artist controlled</div>
+      <div class="redeem-title">Exclusive content unlocks</div>
+      <div class="redeem-body">Artists gate recordings, sessions, and behind-the-scenes footage behind Point thresholds. Fans spend Points to access what no casual listener ever reaches. Artist retains full creative control.</div>
+      <div class="redeem-note">Scalable · no physical fulfilment required</div>
+    </div>
+    <div class="redeem-card">
+      <div class="redeem-eyebrow priority">Highest fan delight</div>
+      <div class="redeem-title">Soundcheck + backstage</div>
+      <div class="redeem-body">High-threshold. Requires sustained deep engagement over many shows. When redeemed it should feel like a life moment — standing in the same room as the artist before the doors open.</div>
+      <div class="redeem-note">Cannot be bought — only earned</div>
+    </div>
+    <div class="redeem-card">
+      <div class="redeem-eyebrow">Stays in ecosystem</div>
+      <div class="redeem-title">Artist merch credit</div>
+      <div class="redeem-body">Points redeemable against that specific artist's merchandise — physical or digital. The artist benefits twice: from the original donation and from the merch sale the Points enabled.</div>
+      <div class="redeem-note">Artist-specific · not a generic catalogue</div>
+    </div>
+    <div class="redeem-card">
+      <div class="redeem-eyebrow">Zero cost · high signal</div>
+      <div class="redeem-title">Fan identity badges</div>
+      <div class="redeem-body">"Attended 10+ shows." "Founding fan since 2024." The desire to be publicly recognised as a particular kind of fan is a powerful motivator — especially among younger audiences.</div>
+      <div class="redeem-note">Creates social momentum organically</div>
+    </div>
+    <div class="redeem-card">
+      <div class="redeem-eyebrow">Drives return visits</div>
+      <div class="redeem-title">Early access + ticket credits</div>
+      <div class="redeem-body">Reduce the friction of attending the next show. Reward the fan who is paying attention — a behaviour worth encouraging in every community on the platform.</div>
+      <div class="redeem-note">Retention mechanic built in</div>
+    </div>
+    <div class="redeem-card">
+      <div class="redeem-eyebrow">Capped · last on menu</div>
+      <div class="redeem-title">Platform fee offset</div>
+      <div class="redeem-body">Available for the financially stretched fan who gives what they can. Capped at 20% of any single transaction's fee. Present, honest, and deliberately the least prominent option.</div>
+      <div class="redeem-note">Cap: 20% per transaction only</div>
+    </div>
+    <div class="redeem-card">
+      <div class="redeem-eyebrow mission">Mission extension</div>
+      <div class="redeem-title">Music cause donation</div>
+      <div class="redeem-body">Convert Points into a donation to a music hardship fund, independent venue preservation trust, or music education programme. The fans who choose this tell you something true about who they are.</div>
+      <div class="redeem-note">Identifies your deepest advocates</div>
+    </div>
+    <div class="redeem-card" style="background:rgba(201,152,58,0.05);border:1px solid rgba(201,152,58,0.12)">
+      <div class="redeem-eyebrow priority">The design filter</div>
+      <div class="redeem-title">The one question applied to every option</div>
+      <div class="redeem-body" style="font-style:italic;color:rgba(248,246,242,0.7)">"Does this bring the fan closer to the artist — or does it route value away from the relationship?" If the answer is the latter, it is not on this menu.</div>
+      <div class="redeem-note">Values written in architecture</div>
+    </div>
+  </div>
+  <div class="sign-off">
+    <div class="sign-off-text">Until We Speak Again...</div>
+    <div class="sign-off-logo">TrueFans CONNECT™ · Lightwork Digital</div>
+  </div>
+</div>
+
+<!-- FOR THE TEAM -->
+<div id="s-team" class="section">
+  <div class="section-header">
+    <div class="section-title">For the team</div>
+    <div class="section-sub">The same programme — two different conversations. What Alden needs to know to build it. What Matthew needs to know to sell it.</div>
+  </div>
+  <div class="for-team">
+    <div class="team-card teal-tint">
+      <div class="team-for cto">For Alden · CTO</div>
+      <div class="team-title">What you need to build — and why it's simpler than it looks</div>
+      <div class="team-point">
+        <div class="team-point-num">01</div>
+        <div class="team-point-text"><strong>PASS Points are a ledger entry.</strong> Earn event triggers on donation completion. Credit 10× the dollar value to the fan's PASS balance. Debit on redemption. Standard double-entry. No exotic mechanics.</div>
+      </div>
+      <div class="team-point">
+        <div class="team-point-num">02</div>
+        <div class="team-point-text"><strong>The PASS is a data layer on top of CONNECT.</strong> Every show attended, every donation made, every Point earned and spent — stored against the fan profile. The PASS is the read view of that history.</div>
+      </div>
+      <div class="team-point">
+        <div class="team-point-num">03</div>
+        <div class="team-point-text"><strong>Tier qualification runs on rolling windows.</strong> 90-day lookback on show frequency, fan return rate, and donation growth. Batch job nightly or triggered on key events. Five tier states per artist record.</div>
+      </div>
+      <div class="team-point">
+        <div class="team-point-num">04</div>
+        <div class="team-point-text"><strong>Redemption options are webhook triggers.</strong> Each option maps to an action: balance debit + content unlock, balance debit + merch credit, balance debit + access flag. Clean separation of concerns.</div>
+      </div>
+      <div class="team-point">
+        <div class="team-point-num">05</div>
+        <div class="team-point-text"><strong>Manifest Financial handles the money layer.</strong> PASS Points sit above it as a loyalty abstraction. Points are not financial instruments — they are platform credits. Simpler regulatory position.</div>
+      </div>
+    </div>
+    <div class="team-card gold-tint">
+      <div class="team-for cmo">For Matthew · CMO</div>
+      <div class="team-title">What you need to know to position and sell this</div>
+      <div class="team-point">
+        <div class="team-point-num">01</div>
+        <div class="team-point-text"><strong>This is not a loyalty programme.</strong> It is a recognition engine. Every other platform treats fans as customers to be retained. PASS Points say: we noticed you were there. Completely different emotional proposition.</div>
+      </div>
+      <div class="team-point">
+        <div class="team-point-num">02</div>
+        <div class="team-point-text"><strong>The currency name is intentionally simple.</strong> PASS Points. Not a clever metaphor that needs explaining. Not genre-specific language that alienates half the audience. Universal, immediate, trusted by everyone.</div>
+      </div>
+      <div class="team-point">
+        <div class="team-point-num">03</div>
+        <div class="team-point-text"><strong>Three communities, one currency — that is the market story.</strong> No other platform serves fan, artist and venue with the same programme simultaneously. That three-way belonging is defensible and genuinely distinctive.</div>
+      </div>
+      <div class="team-point">
+        <div class="team-point-num">04</div>
+        <div class="team-point-text"><strong>The Founder tier is your earliest marketing asset.</strong> Artists who joined in year one carry permanent status. The story of a platform that remembers who believed earliest is worth telling loudly and often.</div>
+      </div>
+      <div class="team-point">
+        <div class="team-point-num">05</div>
+        <div class="team-point-text"><strong>The music cause donation identifies your deepest advocates.</strong> Track who chooses it. Those fans are your word-of-mouth engine. They didn't come for the rewards. They came because they believe in what this platform is building.</div>
+      </div>
+    </div>
+  </div>
+  <div class="story-strip" style="margin-top:0">
+    <div class="story-glyph">"</div>
+    <div>
+      <div class="story-title">The bottom line for both of you</div>
+      <div class="story-text">Every artist who stays on this platform for an extra year because PASS Points made them feel seen and valued is worth more than the cost of every Point ever issued. That is not a financial argument. That is a mission argument wearing financial clothes. Build accordingly.</div>
+    </div>
+  </div>
+  <div class="sign-off">
+    <div class="sign-off-text">Until We Speak Again...</div>
+    <div class="sign-off-logo">TrueFans CONNECT™ · Lightwork Digital</div>
+  </div>
+</div>
+
+<script>
+function show(id, tab) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('s-' + id).classList.add('active');
+  tab.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
